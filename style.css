@@ -1,0 +1,1368 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #c8b6e8;
+    color: #17151c;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 30px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.logo {
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 0.12em;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #17151c;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+
+    transition: opacity 0.3s ease;
+}
+
+nav a:hover {
+    opacity: 0.4;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    height: 100vh;
+    min-height: 650px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* Small text */
+
+.small-text {
+    position: absolute;
+
+    top: 120px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+
+    z-index: 3;
+}
+
+
+/* Main title */
+
+.hero-title {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+
+    z-index: 2;
+
+    font-size: clamp(80px, 18vw, 280px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.11em;
+
+    line-height: 0.75;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================
+   ARTISTIC ORB
+========================= */
+
+.orb {
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(23, 21, 28, 0.25);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    top: 25%;
+    left: 10%;
+
+    z-index: 1;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.star {
+    position: absolute;
+
+    z-index: 4;
+
+    color: #17151c;
+
+    font-size: 18px;
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.star-1 {
+    top: 25%;
+    right: 22%;
+}
+
+.star-2 {
+    bottom: 25%;
+    left: 25%;
+
+    font-size: 12px;
+
+    animation-delay: 1s;
+}
+
+.star-3 {
+    top: 35%;
+    left: 30%;
+
+    font-size: 28px;
+
+    animation-delay: 2s;
+}
+
+
+/* Floating animation */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   BOTTOM TEXT
+========================= */
+
+.bottom-text {
+    position: absolute;
+
+    bottom: 40px;
+    left: 40px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    z-index: 3;
+}
+
+
+/* =========================
+   SCROLL
+========================= */
+
+.scroll {
+    position: absolute;
+
+    bottom: 40px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+
+    z-index: 3;
+
+    animation: scrollMove 2s ease-in-out infinite;
+}
+
+@keyframes scrollMove {
+
+    0% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 8px);
+    }
+
+    100% {
+        transform: translate(-50%, 0);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .small-text {
+        top: 100px;
+        left: 20px;
+    }
+
+    .hero-title {
+        font-size: 17vw;
+    }
+
+    .orb {
+        width: 200px;
+        height: 200px;
+
+        top: 30%;
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
+    .star-1 {
+        right: 15%;
+    }
+
+    .star-2 {
+        left: 15%;
+    }
+
+    .star-3 {
+        left: 20%;
+    }
+
+    .bottom-text {
+        left: 20px;
+        bottom: 25px;
+    }
+
+    .scroll {
+        bottom: 25px;
+    }
+}
+
+/* =========================
+   COLLIDE SECTION
+========================= */
+
+.collide {
+    min-height: 100vh;
+
+    position: relative;
+
+    padding: 40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+}
+
+.section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+.collide-content {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+}
+
+.collide h2 {
+    font-size: clamp(100px, 20vw, 300px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.1em;
+
+    line-height: 0.75;
+}
+
+.collide-text {
+    width: 220px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .collide {
+        padding: 20px;
+    }
+
+    .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .collide-content {
+        display: block;
+    }
+
+    .collide h2 {
+        font-size: 25vw;
+
+        margin-bottom: 40px;
+    }
+
+    .collide-text {
+        width: 200px;
+    }
+}
+
+/* =========================
+   ASSEMBLE SECTION
+========================= */
+
+.assemble {
+    min-height: 120vh;
+
+    position: relative;
+
+    padding: 40px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+
+    overflow: hidden;
+}
+
+.assemble .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Large visual */
+
+.assemble-image {
+
+    background:
+    radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.25),
+        rgba(200, 182, 232, 0.05) 40%,
+        rgba(23, 21, 28, 0.08) 100%
+    );
+
+    width: 65vw;
+    height: 65vh;
+
+    margin: 100px auto 60px;
+
+    border: 1px solid rgba(23, 21, 28, 0.25);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.assemble-image p {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Circle inside visual */
+
+.image-circle {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    border: 1px solid rgba(23, 21, 28, 0.2);
+
+    transition: transform 0.8s ease;
+}
+
+
+/* Hover */
+
+.assemble-image:hover .image-circle {
+    transform: scale(1.3);
+}
+
+
+.assemble h2 {
+    font-size: clamp(100px, 20vw, 300px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.1em;
+
+    line-height: 0.75;
+
+    margin-left: 5vw;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .assemble {
+        padding: 20px;
+
+        min-height: 100vh;
+    }
+
+    .assemble .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .assemble-image {
+        width: 100%;
+
+        height: 55vh;
+
+        margin-top: 80px;
+    }
+
+    .image-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .assemble h2 {
+        font-size: 25vw;
+
+        margin-left: 0;
+    }
+}
+/* =========================
+   ASSEMBLE SECTION
+========================= */
+
+.assemble {
+    min-height: 120vh;
+
+    position: relative;
+
+    padding: 40px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+
+    overflow: hidden;
+}
+
+.assemble .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Large visual */
+
+.assemble-image {
+    width: 65vw;
+    height: 65vh;
+
+    margin: 100px auto 60px;
+
+    border: 1px solid rgba(23, 21, 28, 0.25);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.assemble-image p {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Circle inside visual */
+
+.image-circle {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    border: 1px solid rgba(23, 21, 28, 0.2);
+
+    transition: transform 0.8s ease;
+}
+
+
+/* Hover */
+
+.assemble-image:hover .image-circle {
+    transform: scale(1.3);
+}
+
+
+.assemble h2 {
+    font-size: clamp(100px, 20vw, 300px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.1em;
+
+    line-height: 0.75;
+
+    margin-left: 5vw;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .assemble {
+        padding: 20px;
+
+        min-height: 100vh;
+    }
+
+    .assemble .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .assemble-image {
+        width: 100%;
+
+        height: 55vh;
+
+        margin-top: 80px;
+    }
+
+    .image-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .assemble h2 {
+        font-size: 25vw;
+
+        margin-left: 0;
+    }
+}
+
+/* =========================
+   ASSEMBLE SECTION
+========================= */
+
+.assemble {
+    min-height: 120vh;
+
+    position: relative;
+
+    padding: 40px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+
+    overflow: hidden;
+}
+
+.assemble .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Large visual */
+
+.assemble-image {
+    width: 65vw;
+    height: 65vh;
+
+    margin: 100px auto 60px;
+
+    border: 1px solid rgba(23, 21, 28, 0.25);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.assemble-image p {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Circle inside visual */
+
+.image-circle {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    border: 1px solid rgba(23, 21, 28, 0.2);
+
+    transition: transform 0.8s ease;
+}
+
+
+/* Hover */
+
+.assemble-image:hover .image-circle {
+    transform: scale(1.3);
+}
+
+
+.assemble h2 {
+    font-size: clamp(100px, 20vw, 300px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.1em;
+
+    line-height: 0.75;
+
+    margin-left: 5vw;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .assemble {
+        padding: 20px;
+
+        min-height: 100vh;
+    }
+
+    .assemble .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .assemble-image {
+        width: 100%;
+
+        height: 55vh;
+
+        margin-top: 80px;
+    }
+
+    .image-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .assemble h2 {
+        font-size: 25vw;
+
+        margin-left: 0;
+    }
+}
+/* =========================
+   ARTISTS
+========================= */
+
+.artists {
+    min-height: 100vh;
+
+    position: relative;
+
+    padding: 150px 40px 100px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+}
+
+.artists .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Artist row */
+
+.artist {
+    min-height: 180px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.25);
+
+    display: grid;
+
+    grid-template-columns: 100px 1fr 60px;
+
+    align-items: center;
+
+    transition: all 0.4s ease;
+}
+
+.artist:last-child {
+    border-bottom: 1px solid rgba(23, 21, 28, 0.25);
+}
+
+
+/* Number */
+
+.artist-number {
+    font-size: 10px;
+
+    opacity: 0.5;
+}
+
+
+/* Artist name */
+
+.artist-info h3 {
+    font-size: clamp(35px, 6vw, 80px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.06em;
+
+    transition: transform 0.4s ease;
+}
+
+.artist-info p {
+    margin-top: 8px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+
+    opacity: 0.55;
+}
+
+
+/* Arrow */
+
+.artist-arrow {
+    font-size: 25px;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* Hover */
+
+.artist:hover {
+    
+    padding-left: 25px;
+
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.artist:hover .artist-info h3 {
+    transform: translateX(15px);
+}
+
+.artist:hover .artist-arrow {
+    transform: translate(10px, -10px) rotate(5deg);
+}
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .artists {
+        padding: 120px 20px 80px;
+    }
+
+    .artists .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .artist {
+        min-height: 140px;
+
+        grid-template-columns: 45px 1fr 35px;
+    }
+
+    .artist-info h3 {
+        font-size: 8vw;
+    }
+
+    .artist-info p {
+        font-size: 9px;
+    }
+
+    .artist-arrow {
+        font-size: 20px;
+    }
+}
+/* =========================
+   PROJECTS
+========================= */
+
+.projects {
+    min-height: 100vh;
+
+    position: relative;
+
+    padding: 150px 40px 150px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+}
+
+.projects .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* Project */
+
+.project {
+    margin-bottom: 150px;
+}
+
+
+/* Visual */
+
+.project-visual {
+    width: 100%;
+    height: 70vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(23, 21, 28, 0.25);
+
+    transition: transform 0.7s ease;
+}
+
+
+/* Temporary project backgrounds */
+
+.project-one {
+    background:
+        radial-gradient(
+            circle at 30% 40%,
+            #eee3ff,
+            #9d89c5 35%,
+            #c8b6e8 70%
+        );
+}
+
+.project-two {
+    background:
+        radial-gradient(
+            circle at 70% 30%,
+            #f0e8ff,
+            #a995ce 40%,
+            #c8b6e8 75%
+        );
+}
+
+.project-three {
+    background:
+        radial-gradient(
+            circle at 50% 60%,
+            #e9ddfa,
+            #8f7bb8 40%,
+            #c8b6e8 80%
+        );
+}
+
+
+/* Project label */
+
+.project-visual span {
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+    color: #17151c;
+
+    z-index: 2;
+}
+
+
+/* Hover */
+
+.project:hover .project-visual {
+    transform: scale(0.97);
+}
+
+
+/* Project information */
+
+.project-info {
+    margin-top: 20px;
+
+    padding-bottom: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid rgba(23, 21, 28, 0.25);
+}
+
+.project-info h3 {
+    font-size: 18px;
+
+    font-weight: 400;
+
+    letter-spacing: -0.03em;
+}
+
+.project-info p {
+    font-size: 10px;
+
+    opacity: 0.5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .projects {
+        padding: 120px 20px 100px;
+    }
+
+    .projects .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .project {
+        margin-bottom: 100px;
+    }
+
+    .project-visual {
+        height: 55vh;
+    }
+
+    .project-info h3 {
+        font-size: 15px;
+    }
+}
+/* =========================
+   THE BRIEF
+========================= */
+
+.brief {
+    min-height: 100vh;
+
+    position: relative;
+
+    padding: 150px 40px 100px;
+
+    border-top: 1px solid rgba(23, 21, 28, 0.2);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.brief .section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+.brief-content {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    min-height: 65vh;
+}
+
+.brief h2 {
+    font-size: clamp(70px, 12vw, 180px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.09em;
+
+    line-height: 0.82;
+}
+
+.brief-text {
+    width: 300px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    opacity: 0.65;
+
+    align-self: flex-end;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid rgba(23, 21, 28, 0.25);
+
+    padding: 30px 40px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+}
+
+.footer-logo {
+    font-weight: bold;
+}
+
+.footer-center {
+    font-size: 16px;
+}
+
+.footer-year {
+    opacity: 0.5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .brief {
+        padding: 120px 20px 80px;
+    }
+
+    .brief .section-number {
+        top: 25px;
+        left: 20px;
+    }
+
+    .brief-content {
+        min-height: 70vh;
+    }
+
+    .brief h2 {
+        font-size: 15vw;
+    }
+
+    .brief-text {
+        width: 220px;
+
+        align-self: flex-start;
+    }
+
+    footer {
+        padding: 25px 20px;
+    }
+}
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.cursor {
+    position: fixed;
+
+    width: 12px;
+    height: 12px;
+
+    border: 1px solid #17151c;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        background-color 0.3s ease;
+
+    display: none;
+}
+
+
+/* Show cursor on desktop */
+
+@media (min-width: 769px) {
+
+    .cursor {
+        display: block;
+    }
+
+    body {
+        cursor: none;
+    }
+
+}
+/* STEP 24 — Interactive Hover Effects */
+
+button,
+.btn,
+a {
+  transition: all 0.3s ease;
+}
+
+/* Buttons */
+button:hover,
+.btn:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Navigation links */
+nav a {
+  position: relative;
+}
+
+nav a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Cards */
+.card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Images */
+img {
+  transition: transform 0.5s ease;
+}
+
+img:hover {
+  transform: scale(1.04);
+}
+/* =========================================
+   STEP 26 — CONFETTI
+   ========================================= */
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 9998;
+}
+
+
+
