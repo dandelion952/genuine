@@ -1,22 +1,126 @@
+/* =========================================
+   GENU-INE
+   PURPLE ART / CULTURE / EXPERIENCE
+========================================= */
+
+
+/* =========================================
+   RESET
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
 }
+
 body {
-    background-color: #c8b6e8;
-    color: #17151c;
-    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #6f35c9 0%,
+            #35105f 22%,
+            #160522 55%,
+            #07000d 100%
+        );
+
+    color: #ffffff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     overflow-x: hidden;
 }
 
 
-/* =========================
-   NAVIGATION
-========================= */
+/* =========================================
+   GLOBAL
+========================================= */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background: #b46cff;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.background-glow {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -5;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(170, 70, 255, 0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 60%,
+            rgba(90, 40, 255, 0.15),
+            transparent 35%
+        );
+
+    animation: backgroundPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundPulse {
+
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================================
+   CANVAS
+========================================= */
+
+#confetti-canvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 9998;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
 
 header {
     position: fixed;
@@ -29,56 +133,176 @@ header {
     padding: 30px 40px;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 
-    z-index: 10;
+    z-index: 100;
+
+    mix-blend-mode: normal;
 }
+
+
+/* Logo */
 
 .logo {
     font-size: 14px;
-    font-weight: bold;
 
-    letter-spacing: 0.12em;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: #17151c;
-
-    text-decoration: none;
-
-    font-size: 10px;
+    font-weight: 600;
 
     letter-spacing: 0.15em;
 
-    transition: opacity 0.3s ease;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 20px rgba(180, 100, 255, 0.7);
 }
 
-nav a:hover {
-    opacity: 0.4;
+
+/* Navigation */
+
+.nav {
+    display: flex;
+
+    gap: 30px;
 }
 
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    height: 100vh;
-    min-height: 650px;
-
+.nav a {
     position: relative;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 9px;
+
+    letter-spacing: 0.18em;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 1px;
+
+    background: #c68cff;
+
+    transition: width 0.4s ease;
+}
+
+.nav a:hover {
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    text-shadow:
+        0 0 15px rgba(191, 104, 255, 0.9);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+
+/* Mobile menu */
+
+.menu-button {
+    display: none;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    position: relative;
+
+    height: 100vh;
+
+    min-height: 700px;
 
     overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(155, 62, 255, 0.35),
+            transparent 28%
+        );
+}
+
+
+/* Grid */
+
+.hero-grid {
+    position: absolute;
+
+    inset: -20%;
+
+    opacity: 0.12;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px
+        );
+
+    background-size: 80px 80px;
+
+    transform:
+        perspective(700px)
+        rotateX(65deg)
+        translateY(25%);
+
+    transform-origin: center bottom;
+
+    pointer-events: none;
+}
+
+
+/* Noise */
+
+.hero-noise {
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.06;
+
+    pointer-events: none;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
 }
 
 
@@ -90,15 +314,19 @@ nav a:hover {
     top: 120px;
     left: 40px;
 
+    z-index: 5;
+
+    color: rgba(255, 255, 255, 0.65);
+
     font-size: 9px;
 
-    letter-spacing: 0.2em;
-
-    z-index: 3;
+    letter-spacing: 0.22em;
 }
 
 
-/* Main title */
+/* =========================================
+   HERO TITLE
+========================================= */
 
 .hero-title {
     position: absolute;
@@ -106,73 +334,214 @@ nav a:hover {
     top: 50%;
     left: 50%;
 
+    z-index: 4;
 
-    z-index: 2;
+    transform:
+        translate(-50%, -50%);
 
-    font-size: clamp(80px, 18vw, 280px);
+    font-size:
+        clamp(70px, 18vw, 280px);
 
-    font-weight: 400;
+    font-weight: 300;
 
     letter-spacing: -0.11em;
 
     line-height: 0.75;
 
-    text-align: center;
-
     white-space: nowrap;
 
-    transform: translate(-50%, -50%);
+    color: #ffffff;
+
+    text-shadow:
+        0 0 20px rgba(191, 91, 255, 0.35),
+        0 0 70px rgba(125, 35, 255, 0.25);
+
+    user-select: none;
 }
 
 
-/* =========================
-   ARTISTIC ORB
-========================= */
+/* =========================================
+   ORB
+========================================= */
 
 .orb {
     position: absolute;
 
-    width: 320px;
-    height: 320px;
+    top: 22%;
+    left: 9%;
+
+    width: 360px;
+    height: 360px;
 
     border-radius: 50%;
 
-    border: 1px solid rgba(23, 21, 28, 0.25);
+    z-index: 2;
 
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.18),
-        rgba(255, 255, 255, 0) 70%
-    );
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            rgba(255, 255, 255, 0.85),
+            rgba(218, 158, 255, 0.65) 8%,
+            rgba(150, 55, 255, 0.55) 25%,
+            rgba(74, 12, 135, 0.45) 50%,
+            rgba(20, 0, 40, 0.05) 72%,
+            transparent 75%
+        );
 
-    top: 25%;
-    left: 10%;
+    box-shadow:
+        0 0 50px rgba(167, 73, 255, 0.6),
+        0 0 120px rgba(127, 33, 255, 0.4),
+        0 0 220px rgba(105, 30, 255, 0.2);
 
-    z-index: 1;
+    animation:
+        orbFloat 8s ease-in-out infinite,
+        orbGlow 5s ease-in-out infinite alternate;
+}
 
-    transition: transform 0.5s ease;
+@keyframes orbFloat {
+
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(20px, -25px, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes orbGlow {
+
+    from {
+        filter: brightness(0.9);
+    }
+
+    to {
+        filter: brightness(1.3);
+    }
 }
 
 
-/* =========================
+/* Inner orb */
+
+.orb-inner {
+    position: absolute;
+
+    inset: 14%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 40% 35%,
+            rgba(255, 255, 255, 0.7),
+            rgba(170, 70, 255, 0.25) 30%,
+            transparent 70%
+        );
+
+    filter: blur(8px);
+}
+
+
+/* Orb rings */
+
+.orb-ring {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border: 1px solid rgba(213, 165, 255, 0.35);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.orb-ring-1 {
+    width: 125%;
+    height: 35%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-18deg);
+
+    animation:
+        ringRotate 9s linear infinite;
+}
+
+.orb-ring-2 {
+    width: 145%;
+    height: 48%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(28deg);
+
+    opacity: 0.45;
+
+    animation:
+        ringRotateReverse 13s linear infinite;
+}
+
+@keyframes ringRotate {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(-18deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(342deg);
+    }
+}
+
+@keyframes ringRotateReverse {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(28deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(-332deg);
+    }
+}
+
+
+/* =========================================
    STARS
-========================= */
+========================================= */
 
 .star {
     position: absolute;
 
-    z-index: 4;
+    z-index: 5;
 
-    color: #17151c;
+    color: #ffffff;
 
-    font-size: 18px;
+    text-shadow:
+        0 0 10px #b86cff,
+        0 0 25px #842dff;
 
-    animation: float 4s ease-in-out infinite;
+    animation:
+        starFloat 5s ease-in-out infinite;
 }
 
 .star-1 {
-    top: 25%;
+    top: 22%;
     right: 22%;
+
+    font-size: 18px;
 }
 
 .star-2 {
@@ -185,151 +554,164 @@ nav a:hover {
 }
 
 .star-3 {
-    top: 35%;
+    top: 36%;
     left: 30%;
 
-    font-size: 28px;
+    font-size: 30px;
 
     animation-delay: 2s;
 }
 
+.star-4 {
+    bottom: 30%;
+    right: 17%;
 
-/* Floating animation */
+    font-size: 10px;
 
-@keyframes float {
+    animation-delay: 1.5s;
+}
 
-    0% {
-        transform: translateY(0);
+.star-5 {
+    top: 18%;
+    left: 55%;
+
+    font-size: 9px;
+
+    animation-delay: 3s;
+}
+
+@keyframes starFloat {
+
+    0%,
+    100% {
+        opacity: 0.5;
+
+        transform:
+            translateY(0)
+            scale(1);
     }
 
     50% {
-        transform: translateY(-15px);
-    }
+        opacity: 1;
 
-    100% {
-        transform: translateY(0);
+        transform:
+            translateY(-15px)
+            scale(1.25);
     }
 }
 
 
-/* =========================
-   BOTTOM TEXT
-========================= */
+/* =========================================
+   HERO BOTTOM TEXT
+========================================= */
 
 .bottom-text {
     position: absolute;
 
-    bottom: 40px;
     left: 40px;
+    bottom: 40px;
+
+    z-index: 5;
+
+    color: rgba(255, 255, 255, 0.7);
 
     font-size: 11px;
 
     line-height: 1.5;
-
-    z-index: 3;
 }
 
 
-/* =========================
+/* =========================================
    SCROLL
-========================= */
+========================================= */
 
 .scroll {
     position: absolute;
 
-    bottom: 40px;
     left: 50%;
+    bottom: 40px;
 
-    transform: translateX(-50%);
+    transform:
+        translateX(-50%);
+
+    z-index: 5;
+
+    color: rgba(255, 255, 255, 0.75);
 
     font-size: 9px;
 
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
 
-    z-index: 3;
+    animation:
+        scrollMove 2s ease-in-out infinite;
+}
 
-    animation: scrollMove 2s ease-in-out infinite;
+.scroll span {
+    display: inline-block;
+
+    margin-left: 6px;
+
+    color: #c17cff;
 }
 
 @keyframes scrollMove {
 
-    0% {
-        transform: translate(-50%, 0);
+    0%,
+    100% {
+        transform:
+            translate(-50%, 0);
     }
 
     50% {
-        transform: translate(-50%, 8px);
-    }
-
-    100% {
-        transform: translate(-50%, 0);
+        transform:
+            translate(-50%, 8px);
     }
 }
 
 
-/* =========================
-   MOBILE
-========================= */
+/* =========================================
+   SECTION BASE
+========================================= */
 
-@media (max-width: 768px) {
+.collide,
+.assemble,
+.artists,
+.projects,
+.brief,
+.tokyo {
+    position: relative;
 
-    header {
-        padding: 20px;
-    }
+    border-top:
+        1px solid rgba(214, 165, 255, 0.16);
 
-    nav {
-        display: none;
-    }
-
-    .small-text {
-        top: 100px;
-        left: 20px;
-    }
-
-    .hero-title {
-        font-size: 17vw;
-    }
-
-    .orb {
-        width: 200px;
-        height: 200px;
-
-        top: 30%;
-        left: 50%;
-
-        transform: translateX(-50%);
-    }
-
-    .star-1 {
-        right: 15%;
-    }
-
-    .star-2 {
-        left: 15%;
-    }
-
-    .star-3 {
-        left: 20%;
-    }
-
-    .bottom-text {
-        left: 20px;
-        bottom: 25px;
-    }
-
-    .scroll {
-        bottom: 25px;
-    }
+    background:
+        linear-gradient(
+            180deg,
+            rgba(23, 4, 40, 0.2),
+            rgba(8, 0, 15, 0.45)
+        );
 }
 
-/* =========================
-   COLLIDE SECTION
-========================= */
+.section-number {
+    position: absolute;
+
+    top: 40px;
+    left: 40px;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* =========================================
+   COLLIDE
+========================================= */
 
 .collide {
-    min-height: 100vh;
-
-    position: relative;
+    min-height: 110vh;
 
     padding: 40px;
 
@@ -339,21 +721,14 @@ nav a:hover {
 
     justify-content: center;
 
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
-}
-
-.section-number {
-    position: absolute;
-
-    top: 40px;
-    left: 40px;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
+    overflow: hidden;
 }
 
 .collide-content {
+    position: relative;
+
+    z-index: 3;
+
     display: flex;
 
     align-items: flex-end;
@@ -361,123 +736,180 @@ nav a:hover {
     justify-content: space-between;
 }
 
-.collide h2 {
-    font-size: clamp(100px, 20vw, 300px);
+.collide-title-wrap {
+    position: relative;
+}
 
-    font-weight: 400;
+.section-symbol {
+    position: absolute;
+
+    top: -70px;
+    left: 20px;
+
+    color: #b86cff;
+
+    font-size: 22px;
+
+    text-shadow:
+        0 0 25px #9c40ff;
+}
+
+.collide h2 {
+    font-size:
+        clamp(100px, 20vw, 300px);
+
+    font-weight: 300;
 
     letter-spacing: -0.1em;
 
     line-height: 0.75;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 40px rgba(155, 52, 255, 0.25);
 }
 
 .collide-text {
     width: 220px;
 
+    margin-bottom: 15px;
+
+    color: rgba(255, 255, 255, 0.65);
+
     font-size: 12px;
 
-    line-height: 1.5;
-
-    margin-bottom: 15px;
+    line-height: 1.6;
 }
 
 
-/* Mobile */
+/* Orbit */
 
-@media (max-width: 768px) {
+.collide-orbit {
+    position: absolute;
 
-    .collide {
-        padding: 20px;
-    }
+    width: 550px;
+    height: 550px;
 
-    .section-number {
-        top: 25px;
-        left: 20px;
-    }
+    top: 15%;
+    right: -100px;
 
-    .collide-content {
-        display: block;
-    }
+    opacity: 0.6;
 
-    .collide h2 {
-        font-size: 25vw;
-
-        margin-bottom: 40px;
-    }
-
-    .collide-text {
-        width: 200px;
-    }
+    pointer-events: none;
 }
 
-/* =========================
-   ASSEMBLE SECTION
-========================= */
+.orbit {
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid rgba(177, 95, 255, 0.25);
+
+    border-radius: 50%;
+}
+
+.orbit-one {
+    transform:
+        rotateX(65deg)
+        rotateZ(20deg);
+}
+
+.orbit-two {
+    transform:
+        rotateX(65deg)
+        rotateZ(-35deg);
+}
+
+.orbit-dot {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #c178ff;
+
+    box-shadow:
+        0 0 20px #b45aff,
+        0 0 60px #7b1fff;
+}
+
+
+/* =========================================
+   ASSEMBLE
+========================================= */
 
 .assemble {
-    min-height: 120vh;
-
-    position: relative;
+    min-height: 125vh;
 
     padding: 40px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
 
     overflow: hidden;
 }
 
-.assemble .section-number {
-    position: absolute;
-
-    top: 40px;
-    left: 40px;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
-}
-
-
-/* Large visual */
-
 .assemble-image {
+    position: relative;
+
+    width: 65vw;
+    height: 65vh;
+
+    margin:
+        100px auto 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(205, 154, 255, 0.25);
 
     background:
-    radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 255, 255, 0.25),
-        rgba(200, 182, 232, 0.05) 40%,
-        rgba(23, 21, 28, 0.08) 100%
-    );
+        radial-gradient(
+            circle at center,
+            rgba(147, 50, 255, 0.4),
+            rgba(58, 11, 91, 0.3) 35%,
+            rgba(10, 0, 20, 0.7) 75%
+        );
 
-    width: 65vw;
-    height: 65vh;
-
-    margin: 100px auto 60px;
-
-    border: 1px solid rgba(23, 21, 28, 0.25);
-
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-}
-
-.assemble-image p {
-    position: relative;
-
-    z-index: 2;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
+    box-shadow:
+        inset 0 0 100px rgba(145, 43, 255, 0.18),
+        0 0 80px rgba(100, 20, 180, 0.08);
 }
 
 
-/* Circle inside visual */
+/* Visual grid */
+
+.visual-grid {
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.2;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+}
+
+
+/* Main circle */
 
 .image-circle {
     position: absolute;
@@ -487,125 +919,103 @@ nav a:hover {
 
     border-radius: 50%;
 
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.4),
-        rgba(255, 255, 255, 0) 70%
-    );
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #d09cff 8%,
+            #8c35e8 25%,
+            #40106c 55%,
+            transparent 72%
+        );
 
-    border: 1px solid rgba(23, 21, 28, 0.2);
+    box-shadow:
+        0 0 40px rgba(185, 96, 255, 0.7),
+        0 0 100px rgba(123, 31, 255, 0.45);
 
-    transition: transform 0.8s ease;
+    transition:
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-
-/* Hover */
 
 .assemble-image:hover .image-circle {
-    transform: scale(1.3);
+    transform:
+        scale(1.25)
+        rotate(10deg);
 }
 
 
-.assemble h2 {
-    font-size: clamp(100px, 20vw, 300px);
+/* Circle light */
 
-    font-weight: 400;
-
-    letter-spacing: -0.1em;
-
-    line-height: 0.75;
-
-    margin-left: 5vw;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-
-    .assemble {
-        padding: 20px;
-
-        min-height: 100vh;
-    }
-
-    .assemble .section-number {
-        top: 25px;
-        left: 20px;
-    }
-
-    .assemble-image {
-        width: 100%;
-
-        height: 55vh;
-
-        margin-top: 80px;
-    }
-
-    .image-circle {
-        width: 200px;
-        height: 200px;
-    }
-
-    .assemble h2 {
-        font-size: 25vw;
-
-        margin-left: 0;
-    }
-}
-/* =========================
-   ASSEMBLE SECTION
-========================= */
-
-.assemble {
-    min-height: 120vh;
-
-    position: relative;
-
-    padding: 40px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
-
-    overflow: hidden;
-}
-
-.assemble .section-number {
+.circle-light {
     position: absolute;
 
-    top: 40px;
-    left: 40px;
+    width: 30%;
 
-    font-size: 9px;
+    height: 30%;
 
-    letter-spacing: 0.2em;
+    top: 18%;
+    left: 20%;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    filter: blur(20px);
+
+    opacity: 0.7;
 }
 
 
-/* Large visual */
+/* Visual orbit */
 
-.assemble-image {
-    width: 65vw;
-    height: 65vh;
+.visual-orbit {
+    position: absolute;
 
-    margin: 100px auto 60px;
+    width: 120%;
+    height: 30%;
 
-    border: 1px solid rgba(23, 21, 28, 0.25);
+    border:
+        1px solid rgba(230, 191, 255, 0.35);
 
-    position: relative;
+    border-radius: 50%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    animation:
+        visualOrbit 12s linear infinite;
+}
 
-    overflow: hidden;
+.visual-orbit-one {
+    transform:
+        rotate(-20deg);
+}
+
+.visual-orbit-two {
+    transform:
+        rotate(55deg);
+
+    opacity: 0.5;
+
+    animation-direction: reverse;
+}
+
+@keyframes visualOrbit {
+
+    from {
+        transform:
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            rotate(360deg);
+    }
 }
 
 .assemble-image p {
     position: relative;
 
-    z-index: 2;
+    z-index: 4;
+
+    color: rgba(255, 255, 255, 0.75);
 
     font-size: 9px;
 
@@ -613,240 +1023,57 @@ nav a:hover {
 }
 
 
-/* Circle inside visual */
+/* Assemble title */
 
-.image-circle {
+.assemble-title-wrap {
+    position: relative;
+}
+
+.assemble-symbol {
     position: absolute;
 
-    width: 350px;
-    height: 350px;
+    top: -50px;
+    left: 10px;
 
-    border-radius: 50%;
+    color: #b86cff;
 
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.4),
-        rgba(255, 255, 255, 0) 70%
-    );
+    font-size: 20px;
 
-    border: 1px solid rgba(23, 21, 28, 0.2);
-
-    transition: transform 0.8s ease;
+    text-shadow:
+        0 0 20px #9b35ff;
 }
-
-
-/* Hover */
-
-.assemble-image:hover .image-circle {
-    transform: scale(1.3);
-}
-
 
 .assemble h2 {
-    font-size: clamp(100px, 20vw, 300px);
+    font-size:
+        clamp(100px, 20vw, 300px);
 
-    font-weight: 400;
+    font-weight: 300;
 
     letter-spacing: -0.1em;
 
     line-height: 0.75;
 
     margin-left: 5vw;
+
+    color: #ffffff;
 }
 
 
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-
-    .assemble {
-        padding: 20px;
-
-        min-height: 100vh;
-    }
-
-    .assemble .section-number {
-        top: 25px;
-        left: 20px;
-    }
-
-    .assemble-image {
-        width: 100%;
-
-        height: 55vh;
-
-        margin-top: 80px;
-    }
-
-    .image-circle {
-        width: 200px;
-        height: 200px;
-    }
-
-    .assemble h2 {
-        font-size: 25vw;
-
-        margin-left: 0;
-    }
-}
-
-/* =========================
-   ASSEMBLE SECTION
-========================= */
-
-.assemble {
-    min-height: 120vh;
-
-    position: relative;
-
-    padding: 40px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
-
-    overflow: hidden;
-}
-
-.assemble .section-number {
-    position: absolute;
-
-    top: 40px;
-    left: 40px;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
-}
-
-
-/* Large visual */
-
-.assemble-image {
-    width: 65vw;
-    height: 65vh;
-
-    margin: 100px auto 60px;
-
-    border: 1px solid rgba(23, 21, 28, 0.25);
-
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-}
-
-.assemble-image p {
-    position: relative;
-
-    z-index: 2;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
-}
-
-
-/* Circle inside visual */
-
-.image-circle {
-    position: absolute;
-
-    width: 350px;
-    height: 350px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.4),
-        rgba(255, 255, 255, 0) 70%
-    );
-
-    border: 1px solid rgba(23, 21, 28, 0.2);
-
-    transition: transform 0.8s ease;
-}
-
-
-/* Hover */
-
-.assemble-image:hover .image-circle {
-    transform: scale(1.3);
-}
-
-
-.assemble h2 {
-    font-size: clamp(100px, 20vw, 300px);
-
-    font-weight: 400;
-
-    letter-spacing: -0.1em;
-
-    line-height: 0.75;
-
-    margin-left: 5vw;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-
-    .assemble {
-        padding: 20px;
-
-        min-height: 100vh;
-    }
-
-    .assemble .section-number {
-        top: 25px;
-        left: 20px;
-    }
-
-    .assemble-image {
-        width: 100%;
-
-        height: 55vh;
-
-        margin-top: 80px;
-    }
-
-    .image-circle {
-        width: 200px;
-        height: 200px;
-    }
-
-    .assemble h2 {
-        font-size: 25vw;
-
-        margin-left: 0;
-    }
-}
-/* =========================
+/* =========================================
    ARTISTS
-========================= */
+========================================= */
 
 .artists {
     min-height: 100vh;
 
-    position: relative;
-
-    padding: 150px 40px 100px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
+    padding:
+        150px 40px 100px;
 }
 
-.artists .section-number {
-    position: absolute;
+.artists-intro {
+    margin-bottom: 100px;
 
-    top: 40px;
-    left: 40px;
+    color: rgba(255, 255, 255, 0.4);
 
     font-size: 9px;
 
@@ -857,146 +1084,127 @@ nav a:hover {
 /* Artist row */
 
 .artist {
-    min-height: 180px;
+    position: relative;
 
-    border-top: 1px solid rgba(23, 21, 28, 0.25);
+    min-height: 180px;
 
     display: grid;
 
-    grid-template-columns: 100px 1fr 60px;
+    grid-template-columns:
+        100px 1fr 60px;
 
     align-items: center;
 
-    transition: all 0.4s ease;
+    border-top:
+        1px solid rgba(212, 166, 255, 0.18);
+
+    transition:
+        background 0.5s ease,
+        padding 0.5s ease;
 }
 
 .artist:last-child {
-    border-bottom: 1px solid rgba(23, 21, 28, 0.25);
+    border-bottom:
+        1px solid rgba(212, 166, 255, 0.18);
 }
 
+.artist:hover {
+    padding-left: 25px;
 
-/* Number */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(143, 44, 255, 0.16),
+            transparent
+        );
+}
 
 .artist-number {
-    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
 
-    opacity: 0.5;
+    font-size: 10px;
 }
 
-
-/* Artist name */
-
 .artist-info h3 {
-    font-size: clamp(35px, 6vw, 80px);
+    color: #ffffff;
 
-    font-weight: 400;
+    font-size:
+        clamp(35px, 6vw, 80px);
+
+    font-weight: 300;
 
     letter-spacing: -0.06em;
 
-    transition: transform 0.4s ease;
+    transition:
+        transform 0.5s ease,
+        text-shadow 0.5s ease;
+}
+
+.artist:hover .artist-info h3 {
+    transform:
+        translateX(15px);
+
+    text-shadow:
+        0 0 30px rgba(166, 69, 255, 0.7);
 }
 
 .artist-info p {
     margin-top: 8px;
 
+    color: rgba(255, 255, 255, 0.45);
+
     font-size: 10px;
 
     letter-spacing: 0.1em;
-
-    opacity: 0.55;
 }
-
-
-/* Arrow */
 
 .artist-arrow {
+    color: #c37eff;
+
     font-size: 25px;
 
-    transition: transform 0.4s ease;
-}
-
-
-/* Hover */
-
-.artist:hover {
-    
-    padding-left: 25px;
-
-    background-color: rgba(255, 255, 255, 0.08);
-}
-
-.artist:hover .artist-info h3 {
-    transform: translateX(15px);
+    transition:
+        transform 0.4s ease;
 }
 
 .artist:hover .artist-arrow {
-    transform: translate(10px, -10px) rotate(5deg);
+    transform:
+        translate(10px, -10px);
 }
 
 
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-
-    .artists {
-        padding: 120px 20px 80px;
-    }
-
-    .artists .section-number {
-        top: 25px;
-        left: 20px;
-    }
-
-    .artist {
-        min-height: 140px;
-
-        grid-template-columns: 45px 1fr 35px;
-    }
-
-    .artist-info h3 {
-        font-size: 8vw;
-    }
-
-    .artist-info p {
-        font-size: 9px;
-    }
-
-    .artist-arrow {
-        font-size: 20px;
-    }
-}
-/* =========================
+/* =========================================
    PROJECTS
-========================= */
+========================================= */
 
 .projects {
     min-height: 100vh;
 
-    position: relative;
-
-    padding: 150px 40px 150px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
+    padding:
+        150px 40px;
 }
 
-.projects .section-number {
-    position: absolute;
+.projects-intro {
+    margin-bottom: 100px;
+}
 
-    top: 40px;
-    left: 40px;
+.projects-intro h2 {
+    font-size:
+        clamp(70px, 12vw, 180px);
 
-    font-size: 9px;
+    font-weight: 300;
 
-    letter-spacing: 0.2em;
+    line-height: 0.82;
+
+    letter-spacing: -0.09em;
 }
 
 
 /* Project */
 
 .project {
+    display: block;
+
     margin-bottom: 150px;
 }
 
@@ -1004,32 +1212,37 @@ nav a:hover {
 /* Visual */
 
 .project-visual {
-    width: 100%;
-    height: 70vh;
-
     position: relative;
 
+    width: 100%;
+
+    height: 70vh;
+
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     overflow: hidden;
 
-    border: 1px solid rgba(23, 21, 28, 0.25);
+    border:
+        1px solid rgba(215, 166, 255, 0.22);
 
-    transition: transform 0.7s ease;
+    transition:
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+    background:
+        #17052a;
 }
-
-
-/* Temporary project backgrounds */
 
 .project-one {
     background:
         radial-gradient(
-            circle at 30% 40%,
-            #eee3ff,
-            #9d89c5 35%,
-            #c8b6e8 70%
+            circle at 35% 45%,
+            #d5a4ff,
+            #7e29c8 22%,
+            #2b084b 55%,
+            #08000e 100%
         );
 }
 
@@ -1037,9 +1250,10 @@ nav a:hover {
     background:
         radial-gradient(
             circle at 70% 30%,
-            #f0e8ff,
-            #a995ce 40%,
-            #c8b6e8 75%
+            #e2c0ff,
+            #7831c8 25%,
+            #22063e 60%,
+            #06000b 100%
         );
 }
 
@@ -1047,34 +1261,92 @@ nav a:hover {
     background:
         radial-gradient(
             circle at 50% 60%,
-            #e9ddfa,
-            #8f7bb8 40%,
-            #c8b6e8 80%
+            #bd83ff,
+            #5b1caa 28%,
+            #210535 60%,
+            #050008 100%
         );
+}
+
+
+/* Project glow */
+
+.project-glow {
+    position: absolute;
+
+    width: 45%;
+    height: 45%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.8),
+            rgba(190, 90, 255, 0.45) 25%,
+            transparent 70%
+        );
+
+    filter: blur(8px);
+
+    transition:
+        transform 1s ease;
+}
+
+.project:hover .project-glow {
+    transform:
+        scale(1.4);
+}
+
+
+/* Project orbit */
+
+.project-orbit {
+    position: absolute;
+
+    width: 80%;
+    height: 35%;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 50%;
+
+    transform:
+        rotate(-20deg);
+
+    transition:
+        transform 1s ease;
+}
+
+.project:hover .project-orbit {
+    transform:
+        rotate(20deg)
+        scale(1.15);
 }
 
 
 /* Project label */
 
 .project-visual span {
+    position: relative;
+
+    z-index: 3;
+
+    color: rgba(255, 255, 255, 0.8);
+
     font-size: 10px;
 
     letter-spacing: 0.2em;
-
-    color: #17151c;
-
-    z-index: 2;
 }
-
-
-/* Hover */
 
 .project:hover .project-visual {
-    transform: scale(0.97);
+    transform:
+        scale(0.985);
 }
 
 
-/* Project information */
+/* Project info */
 
 .project-info {
     margin-top: 20px;
@@ -1083,45 +1355,541 @@ nav a:hover {
 
     display: flex;
 
-    justify-content: space-between;
-
     align-items: center;
 
-    border-bottom: 1px solid rgba(23, 21, 28, 0.25);
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid rgba(215, 166, 255, 0.2);
 }
 
 .project-info h3 {
     font-size: 18px;
 
-    font-weight: 400;
+    font-weight: 300;
 
     letter-spacing: -0.03em;
 }
 
 .project-info p {
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   BRIEF
+========================================= */
+
+.brief {
+    min-height: 110vh;
+
+    padding:
+        150px 40px 100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.brief-content {
+    position: relative;
+
+    z-index: 3;
+
+    min-height: 65vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+.brief-title span {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: rgba(255, 255, 255, 0.4);
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+.brief h2 {
+    font-size:
+        clamp(70px, 12vw, 180px);
+
+    font-weight: 300;
+
+    line-height: 0.82;
+
+    letter-spacing: -0.09em;
+
+    text-shadow:
+        0 0 50px rgba(142, 48, 255, 0.18);
+}
+
+.brief-text {
+    width: 300px;
+
+    align-self: flex-end;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* Brief orb */
+
+.brief-orb {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -150px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #f0dfff,
+            #a33cff 15%,
+            #4b0b83 45%,
+            transparent 72%
+        );
+
+    filter: blur(2px);
+
+    opacity: 0.7;
+
+    box-shadow:
+        0 0 100px rgba(139, 37, 255, 0.45);
+
+    animation:
+        orbFloat 9s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TOKYO
+========================================= */
+
+.tokyo {
+    min-height: 100vh;
+
+    padding:
+        150px 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.tokyo-content {
+    position: relative;
+
+    z-index: 3;
+}
+
+.tokyo-label {
+    margin-bottom: 20px;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+}
+
+.tokyo h2 {
+    font-size:
+        clamp(100px, 24vw, 360px);
+
+    font-weight: 300;
+
+    letter-spacing: -0.12em;
+
+    line-height: 0.75;
+
+    text-shadow:
+        0 0 70px rgba(166, 61, 255, 0.35);
+}
+
+.tokyo-description {
+    width: 250px;
+
+    margin-top: 50px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.tokyo-light {
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    right: -200px;
+    top: 20%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(180, 76, 255, 0.6),
+            rgba(90, 20, 180, 0.2) 35%,
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation:
+        backgroundPulse 8s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    min-height: 100px;
+
+    padding:
+        30px 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-top:
+        1px solid rgba(215, 166, 255, 0.2);
+
+    color: rgba(255, 255, 255, 0.65);
+
     font-size: 10px;
 
+    letter-spacing: 0.1em;
+}
+
+.footer-logo {
+    color: #ffffff;
+
+    font-weight: 600;
+}
+
+.footer-center {
+    color: #c47cff;
+
+    font-size: 16px;
+
+    text-shadow:
+        0 0 20px rgba(174, 77, 255, 0.8);
+}
+
+.footer-year {
     opacity: 0.5;
 }
 
 
-/* =========================
-   MOBILE
-========================= */
+/* =========================================
+   CUSTOM CURSOR
+========================================= */
+
+.cursor {
+    position: fixed;
+
+    width: 14px;
+    height: 14px;
+
+    left: 0;
+    top: 0;
+
+    border:
+        1px solid rgba(215, 164, 255, 0.9);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transform:
+        translate(-50%, -50%);
+
+    box-shadow:
+        0 0 15px rgba(166, 64, 255, 0.7);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cursor-dot {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 8px #c274ff;
+}
+
+@media (min-width: 769px) {
+
+    body {
+        cursor: none;
+    }
+
+}
 
 @media (max-width: 768px) {
 
-    .projects {
-        padding: 120px 20px 100px;
+    .cursor {
+        display: none;
     }
 
-    .projects .section-number {
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .small-text {
+        top: 95px;
+        left: 20px;
+
+        font-size: 8px;
+    }
+
+    .hero-title {
+        font-size: 17vw;
+
+        letter-spacing: -0.1em;
+    }
+
+    .orb {
+        width: 220px;
+        height: 220px;
+
+        top: 28%;
+        left: 50%;
+
+        transform:
+            translateX(-50%);
+    }
+
+    .star-1 {
+        top: 22%;
+        right: 12%;
+    }
+
+    .star-2 {
+        left: 12%;
+    }
+
+    .star-3 {
+        left: 15%;
+
+        font-size: 22px;
+    }
+
+    .star-4 {
+        right: 10%;
+    }
+
+    .star-5 {
+        left: 60%;
+    }
+
+    .bottom-text {
+        left: 20px;
+        bottom: 25px;
+
+        font-size: 10px;
+    }
+
+    .scroll {
+        bottom: 25px;
+
+        font-size: 8px;
+    }
+
+
+    /* Sections */
+
+    .section-number {
         top: 25px;
         left: 20px;
+
+        font-size: 8px;
+    }
+
+
+    /* Collide */
+
+    .collide {
+        min-height: 100vh;
+
+        padding: 20px;
+    }
+
+    .collide-content {
+        display: block;
+    }
+
+    .collide h2 {
+        font-size: 25vw;
+
+        margin-bottom: 45px;
+    }
+
+    .collide-text {
+        width: 200px;
+    }
+
+    .collide-orbit {
+        width: 350px;
+        height: 350px;
+
+        right: -130px;
+        top: 20%;
+    }
+
+
+    /* Assemble */
+
+    .assemble {
+        min-height: 105vh;
+
+        padding: 20px;
+    }
+
+    .assemble-image {
+        width: 100%;
+        height: 55vh;
+
+        margin:
+            80px auto 50px;
+    }
+
+    .image-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .assemble h2 {
+        margin-left: 0;
+
+        font-size: 25vw;
+    }
+
+
+    /* Artists */
+
+    .artists {
+        padding:
+            120px 20px 80px;
+    }
+
+    .artists-intro {
+        margin-bottom: 60px;
+    }
+
+    .artist {
+        min-height: 140px;
+
+        grid-template-columns:
+            45px 1fr 35px;
+    }
+
+    .artist-info h3 {
+        font-size: 8vw;
+    }
+
+    .artist-info p {
+        font-size: 8px;
+    }
+
+    .artist-arrow {
+        font-size: 20px;
+    }
+
+
+    /* Projects */
+
+    .projects {
+        padding:
+            120px 20px 100px;
+    }
+
+    .projects-intro {
+        margin-bottom: 60px;
+    }
+
+    .projects-intro h2 {
+        font-size: 15vw;
     }
 
     .project {
-        margin-bottom: 100px;
+        margin-bottom: 90px;
     }
 
     .project-visual {
@@ -1131,117 +1899,15 @@ nav a:hover {
     .project-info h3 {
         font-size: 15px;
     }
-}
-/* =========================
-   THE BRIEF
-========================= */
-
-.brief {
-    min-height: 100vh;
-
-    position: relative;
-
-    padding: 150px 40px 100px;
-
-    border-top: 1px solid rgba(23, 21, 28, 0.2);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-}
-
-.brief .section-number {
-    position: absolute;
-
-    top: 40px;
-    left: 40px;
-
-    font-size: 9px;
-
-    letter-spacing: 0.2em;
-}
-
-.brief-content {
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    min-height: 65vh;
-}
-
-.brief h2 {
-    font-size: clamp(70px, 12vw, 180px);
-
-    font-weight: 400;
-
-    letter-spacing: -0.09em;
-
-    line-height: 0.82;
-}
-
-.brief-text {
-    width: 300px;
-
-    font-size: 12px;
-
-    line-height: 1.6;
-
-    opacity: 0.65;
-
-    align-self: flex-end;
-}
 
 
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    border-top: 1px solid rgba(23, 21, 28, 0.25);
-
-    padding: 30px 40px;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    font-size: 10px;
-
-    letter-spacing: 0.1em;
-}
-
-.footer-logo {
-    font-weight: bold;
-}
-
-.footer-center {
-    font-size: 16px;
-}
-
-.footer-year {
-    opacity: 0.5;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
+    /* Brief */
 
     .brief {
-        padding: 120px 20px 80px;
-    }
+        min-height: 100vh;
 
-    .brief .section-number {
-        top: 25px;
-        left: 20px;
+        padding:
+            120px 20px 80px;
     }
 
     .brief-content {
@@ -1258,111 +1924,66 @@ footer {
         align-self: flex-start;
     }
 
+    .brief-orb {
+        width: 300px;
+        height: 300px;
+
+        right: -150px;
+        bottom: -50px;
+    }
+
+
+    /* Tokyo */
+
+    .tokyo {
+        min-height: 90vh;
+
+        padding:
+            120px 20px;
+    }
+
+    .tokyo h2 {
+        font-size: 25vw;
+    }
+
+    .tokyo-description {
+        margin-top: 40px;
+    }
+
+    .tokyo-light {
+        width: 350px;
+        height: 350px;
+
+        right: -150px;
+    }
+
+
+    /* Footer */
+
     footer {
-        padding: 25px 20px;
-    }
-}
-/* =========================
-   CUSTOM CURSOR
-========================= */
-
-.cursor {
-    position: fixed;
-
-    width: 12px;
-    height: 12px;
-
-    border: 1px solid #17151c;
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 9999;
-
-    transform: translate(-50%, -50%);
-
-    transition:
-        width 0.3s ease,
-        height 0.3s ease,
-        background-color 0.3s ease;
-
-    display: none;
-}
-
-
-/* Show cursor on desktop */
-
-@media (min-width: 769px) {
-
-    .cursor {
-        display: block;
-    }
-
-    body {
-        cursor: none;
+        padding:
+            25px 20px;
     }
 
 }
-/* STEP 24 — Interactive Hover Effects */
 
-button,
-.btn,
-a {
-  transition: all 0.3s ease;
-}
 
-/* Buttons */
-button:hover,
-.btn:hover {
-  transform: translateY(-4px);
-  background: #ffffff;
-  color: #111111;
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-}
-
-/* Navigation links */
-nav a {
-  position: relative;
-}
-
-nav a:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-/* Cards */
-.card {
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-}
-
-/* Images */
-img {
-  transition: transform 0.5s ease;
-}
-
-img:hover {
-  transform: scale(1.04);
-}
 /* =========================================
-   STEP 26 — CONFETTI
-   ========================================= */
+   REDUCED MOTION
+========================================= */
 
-#confetti-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+@media (prefers-reduced-motion: reduce) {
 
-  pointer-events: none;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
 
-  z-index: 9998;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
 }
-
-
-

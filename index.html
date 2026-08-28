@@ -3,246 +3,582 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#12001f">
+    <meta name="description" content="GENU-INE — Art, Culture and Experience">
 
     <title>GENU-INE</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
-
-
-
 <body>
+
+    <!-- =========================
+         BACKGROUND / PARTICLES
+    ========================== -->
+
     <canvas id="confetti-canvas"></canvas>
-   
+
+    <div class="background-glow"></div>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
 
     <header>
-        <div class="logo">GENU-INE</div>
-         <nav class="nav">
+
+        <div class="logo">
+            GENU-INE
+        </div>
+
+        <nav class="nav">
+
             <a href="#home">HOME</a>
+
             <a href="#artists">ARTISTS</a>
+
             <a href="#projects">PROJECTS</a>
+
             <a href="#brief">THE BRIEF</a>
+
             <a href="#tokyo">TOKYO</a>
+
         </nav>
 
-       
+        <button class="menu-button" aria-label="Open menu">
+            MENU
+        </button>
 
-      </a>
     </header>
 
 
+    <!-- =========================
+         MAIN
+    ========================== -->
+
     <main>
 
-        <section id="home" class="hero"></section>
 
-    <p class="small-text">
-        ART / CULTURE / EXPERIENCE
-    </p>
+        <!-- =========================
+             HERO
+        ========================== -->
 
-    <div class="hero-title">
-        GENU-INE
-    </div>
+        <section id="home" class="hero">
 
-    <div class="orb"></div>
+            <div class="hero-grid"></div>
 
-    <div class="star star-1">✦</div>
-    <div class="star star-2">✦</div>
-    <div class="star star-3">·</div>
+            <div class="hero-noise"></div>
 
-    <p class="bottom-text">
-        A creative space for<br>
-        art and imagination.
-    </p>
 
-    <p class="scroll">
-        SCROLL ↓
-    </p>
+            <!-- Small information -->
 
-       </section>
+            <p class="small-text">
+                ART / CULTURE / EXPERIENCE
+            </p>
 
-       <section class="collide">
 
-    <p class="section-number">
-        01 — COLLIDE
-    </p>
+            <!-- Main title -->
 
-    <div class="collide-content">
+            <div class="hero-title">
+                GENU-INE
+            </div>
 
-        <h2>COLLIDE</h2>
 
-        <p class="collide-text">
-            Where art, culture and
-            imagination come together.
-        </p>
+            <!-- Main glowing orb -->
 
-    </div>
+            <div class="orb">
 
-</section>
+                <div class="orb-inner"></div>
 
-<section class="assemble">
+                <div class="orb-ring orb-ring-1"></div>
 
-    <p class="section-number">
-        02 — ASSEMBLE
-    </p>
+                <div class="orb-ring orb-ring-2"></div>
 
-    <div class="assemble-image">
-        <div class="image-circle"></div>
+            </div>
 
-        <p>VISUAL 01</p>
-    </div>
 
-    <h2>ASSEMBLE</h2>
+            <!-- Stars -->
 
-</section>
+            <div class="star star-1">✦</div>
 
-<section class="artists">
+            <div class="star star-2">✦</div>
 
-    <p class="section-number">
-        03 — ARTISTS
-    </p>
+            <div class="star star-3">·</div>
 
-    <div class="artist">
+            <div class="star star-4">✦</div>
 
-        <span class="artist-number">01</span>
+            <div class="star star-5">·</div>
 
-        <div class="artist-info">
-            <h3>ARTIST ONE</h3>
-            <p>Visual Artist / Tokyo</p>
-        </div>
 
-        <span class="artist-arrow">↗</span>
+            <!-- Hero description -->
 
-    </div>
+            <p class="bottom-text">
+                A creative space for<br>
+                art and imagination.
+            </p>
 
 
-    <div class="artist">
+            <!-- Scroll -->
 
-        <span class="artist-number">02</span>
+            <p class="scroll">
+                SCROLL
+                <span>↓</span>
+            </p>
 
-        <div class="artist-info">
-            <h3>ARTIST TWO</h3>
-            <p>Art / Design / Culture</p>
-        </div>
+        </section>
 
-        <span class="artist-arrow">↗</span>
 
-    </div>
+        <!-- =========================
+             COLLIDE
+        ========================== -->
 
+        <section id="collide" class="collide">
 
-    <div class="artist">
+            <p class="section-number">
+                01 — COLLIDE
+            </p>
 
-        <span class="artist-number">03</span>
 
-        <div class="artist-info">
-            <h3>ARTIST THREE</h3>
-            <p>Contemporary Artist</p>
-        </div>
+            <div class="collide-content">
 
-        <span class="artist-arrow">↗</span>
+                <div class="collide-title-wrap">
 
-    </div>
+                    <span class="section-symbol">✦</span>
 
-</section>
+                    <h2>
+                        COLLIDE
+                    </h2>
 
-<section class="projects">
+                </div>
 
-    <p class="section-number">
-        04 — LATEST PROJECTS
-    </p>
 
+                <p class="collide-text">
 
-    <div class="project">
+                    Where art, culture and
+                    imagination come together.
 
-        <div class="project-visual project-one">
-            <span>PROJECT 01</span>
-        </div>
+                </p>
 
-        <div class="project-info">
-            <h3>PROJECT ONE</h3>
-            <p>2026</p>
-        </div>
+            </div>
 
-    </div>
 
+            <div class="collide-orbit">
 
-    <div class="project">
+                <div class="orbit orbit-one"></div>
 
-        <div class="project-visual project-two">
-            <span>PROJECT 02</span>
-        </div>
+                <div class="orbit orbit-two"></div>
 
-        <div class="project-info">
-            <h3>PROJECT TWO</h3>
-            <p>2026</p>
-        </div>
+                <div class="orbit-dot"></div>
 
-    </div>
+            </div>
 
+        </section>
 
-    <div class="project">
 
-        <div class="project-visual project-three">
-            <span>PROJECT 03</span>
-        </div>
+        <!-- =========================
+             ASSEMBLE
+        ========================== -->
 
-        <div class="project-info">
-            <h3>PROJECT THREE</h3>
-            <p>2026</p>
-        </div>
+        <section id="assemble" class="assemble">
 
-    </div>
+            <p class="section-number">
+                02 — ASSEMBLE
+            </p>
 
-</section>
-<section class="brief">
 
-    <p class="section-number">
-        05 — THE BRIEF
-    </p>
+            <div class="assemble-image">
 
-    <div class="brief-content">
+                <div class="visual-grid"></div>
 
-        <h2>
-            CREATING<br>
-            EXPERIENCES<br>
-            THAT MATTER.
-        </h2>
+                <div class="image-circle">
 
-        <p class="brief-text">
-            We connect art, culture and
-            contemporary visual experiences
-            through creative ideas.
-        </p>
+                    <div class="circle-light"></div>
 
-    </div>
+                </div>
 
-</section>
 
+                <div class="visual-orbit visual-orbit-one"></div>
 
-<footer>
+                <div class="visual-orbit visual-orbit-two"></div>
 
-    <div class="footer-logo">
-        GENU-INE
-    </div>
 
-    <div class="footer-center">
-        鉴影
-    </div>
+                <p>
+                    VISUAL 01
+                </p>
 
-    <div class="footer-year">
-        © 2026
-    </div>
+            </div>
 
-</footer>
 
+            <div class="assemble-title-wrap">
 
+                <span class="assemble-symbol">
+                    +
+                </span>
+
+                <h2>
+                    ASSEMBLE
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ARTISTS
+        ========================== -->
+
+        <section id="artists" class="artists">
+
+            <p class="section-number">
+                03 — ARTISTS
+            </p>
+
+
+            <div class="artists-intro">
+
+                <p>
+                    PEOPLE / IDEAS / VISIONS
+                </p>
+
+            </div>
+
+
+            <!-- Artist 01 -->
+
+            <a href="#" class="artist">
+
+                <span class="artist-number">
+                    01
+                </span>
+
+
+                <div class="artist-info">
+
+                    <h3>
+                        ARTIST ONE
+                    </h3>
+
+                    <p>
+                        Visual Artist / Tokyo
+                    </p>
+
+                </div>
+
+
+                <span class="artist-arrow">
+                    ↗
+                </span>
+
+            </a>
+
+
+            <!-- Artist 02 -->
+
+            <a href="#" class="artist">
+
+                <span class="artist-number">
+                    02
+                </span>
+
+
+                <div class="artist-info">
+
+                    <h3>
+                        ARTIST TWO
+                    </h3>
+
+                    <p>
+                        Art / Design / Culture
+                    </p>
+
+                </div>
+
+
+                <span class="artist-arrow">
+                    ↗
+                </span>
+
+            </a>
+
+
+            <!-- Artist 03 -->
+
+            <a href="#" class="artist">
+
+                <span class="artist-number">
+                    03
+                </span>
+
+
+                <div class="artist-info">
+
+                    <h3>
+                        ARTIST THREE
+                    </h3>
+
+                    <p>
+                        Contemporary Artist
+                    </p>
+
+                </div>
+
+
+                <span class="artist-arrow">
+                    ↗
+                </span>
+
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             PROJECTS
+        ========================== -->
+
+        <section id="projects" class="projects">
+
+            <p class="section-number">
+                04 — LATEST PROJECTS
+            </p>
+
+
+            <div class="projects-intro">
+
+                <h2>
+                    SELECTED<br>
+                    WORKS
+                </h2>
+
+            </div>
+
+
+            <!-- Project 01 -->
+
+            <a href="#" class="project">
+
+                <div class="project-visual project-one">
+
+                    <div class="project-glow"></div>
+
+                    <div class="project-orbit"></div>
+
+                    <span>
+                        PROJECT 01
+                    </span>
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3>
+                        PROJECT ONE
+                    </h3>
+
+                    <p>
+                        2026
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- Project 02 -->
+
+            <a href="#" class="project">
+
+                <div class="project-visual project-two">
+
+                    <div class="project-glow"></div>
+
+                    <div class="project-orbit"></div>
+
+                    <span>
+                        PROJECT 02
+                    </span>
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3>
+                        PROJECT TWO
+                    </h3>
+
+                    <p>
+                        2026
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- Project 03 -->
+
+            <a href="#" class="project">
+
+                <div class="project-visual project-three">
+
+                    <div class="project-glow"></div>
+
+                    <div class="project-orbit"></div>
+
+                    <span>
+                        PROJECT 03
+                    </span>
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3>
+                        PROJECT THREE
+                    </h3>
+
+                    <p>
+                        2026
+                    </p>
+
+                </div>
+
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             THE BRIEF
+        ========================== -->
+
+        <section id="brief" class="brief">
+
+            <p class="section-number">
+                05 — THE BRIEF
+            </p>
+
+
+            <div class="brief-content">
+
+                <div class="brief-title">
+
+                    <span>
+                        WE CREATE
+                    </span>
+
+                    <h2>
+                        EXPERIENCES
+                        <br>
+                        THAT MATTER.
+                    </h2>
+
+                </div>
+
+
+                <p class="brief-text">
+
+                    We connect art, culture and
+                    contemporary visual experiences
+                    through creative ideas.
+
+                </p>
+
+            </div>
+
+
+            <div class="brief-orb">
+
+                <div></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TOKYO
+        ========================== -->
+
+        <section id="tokyo" class="tokyo">
+
+            <p class="section-number">
+                06 — TOKYO
+            </p>
+
+
+            <div class="tokyo-content">
+
+                <p class="tokyo-label">
+                    BASED IN
+                </p>
+
+                <h2>
+                    TOKYO
+                </h2>
+
+                <p class="tokyo-description">
+                    A city where art,
+                    culture and technology
+                    collide.
+                </p>
+
+            </div>
+
+
+            <div class="tokyo-light"></div>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer>
+
+            <div class="footer-logo">
+                GENU-INE
+            </div>
+
+
+            <div class="footer-center">
+                鉴影
+            </div>
+
+
+            <div class="footer-year">
+                © 2026
+            </div>
+
+        </footer>
 
     </main>
-    <div class="cursor"></div>
-    <script src="script.js"></script>
 
+
+    <!-- =========================
+         CUSTOM CURSOR
+    ========================== -->
+
+    <div class="cursor">
+
+        <div class="cursor-dot"></div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
 
 </body>
 
